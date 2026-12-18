@@ -91,7 +91,6 @@ kotlin {
             }
         }
     }
-    watchosArm32()
     watchosArm64()
     watchosSimulatorArm64()
 

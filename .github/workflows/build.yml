@@ -28,7 +28,7 @@ jobs:
         uses: ./.github/actions/build-setup
 
       - name: Check build
-        run: ./gradlew kotlinUpgradeYarnLock check
+        run: ./gradlew check
 
       - name: Publish unit test report
         if: always()
