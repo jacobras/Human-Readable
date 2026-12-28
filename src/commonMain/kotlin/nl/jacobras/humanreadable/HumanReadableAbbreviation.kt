@@ -1,5 +1,7 @@
 package nl.jacobras.humanreadable
 
+import kotlin.math.absoluteValue
+
 /**
  * Returns the given [number] in a short human-readable format.
  *
@@ -11,7 +13,7 @@ internal fun formatAbbreviation(number: Double, decimals: Int): String {
     var current = number
     var index = 0
 
-    while (current >= 1000 && index < prefixes.size - 1) {
+    while (current.absoluteValue >= 1000 && index < prefixes.size - 1) {
         current /= 1000
         index++
     }
