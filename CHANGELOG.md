@@ -9,9 +9,18 @@ For versions before 2.0.0, see the [GitHub releases](https://github.com/jacobras
 
 ## [Unreleased]
 
+## [2.0.1] - 2027-01-02
+
 ### Changed
 
 - Update Kotlin to 2.5.0.
+
+### Fixed
+
+- Formatting of negative numbers between -1 and 0, e.g. "-0.05" instead of "0.-5"
+  ([#214](https://github.com/jacobras/Human-Readable/pull/214), thanks @Claniel!).
+- Abbreviation of negative numbers, e.g. "-10K" for -10,000
+  ([#214](https://github.com/jacobras/Human-Readable/pull/214), thanks @Claniel!).
 
 ## [2.0.0] - 2026-10-02
 
@@ -39,5 +48,6 @@ slight behavioural fix in the default rounding (see "Fixed").
 
 - Default rounding `HalfUp` is now applied consistently.
 
-[unreleased]: https://github.com/jacobras/Human-Readable/compare/2.0.0...HEAD
+[unreleased]: https://github.com/jacobras/Human-Readable/compare/2.0.1...HEAD
+[2.0.1]: https://github.com/jacobras/Human-Readable/compare/2.0.0...2.0.1
 [2.0.0]: https://github.com/jacobras/Human-Readable/releases/tag/2.0.0
