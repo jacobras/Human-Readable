@@ -22,4 +22,12 @@ class HumanReadableAbbreviationTests {
         assertThat(HumanReadable.abbreviation(4_400_000_000_000)).isEqualTo("4T")
         assertThat(HumanReadable.abbreviation(4_400_000_000_000, decimals = 1)).isEqualTo("4.4T")
     }
+
+    @Test
+    fun negativeAbbreviations() {
+        assertThat(HumanReadable.abbreviation(-100)).isEqualTo("-100")
+        assertThat(HumanReadable.abbreviation(-10_000)).isEqualTo("-10K")
+        assertThat(HumanReadable.abbreviation(-1_500, decimals = 1)).isEqualTo("-1.5K")
+        assertThat(HumanReadable.abbreviation(-4_400_000_000_000, decimals = 1)).isEqualTo("-4.4T")
+    }
 }

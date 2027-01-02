@@ -42,9 +42,13 @@ internal fun Double.formatNumber(
 
 private fun Double.formatWithDecimals(decimals: Int): String {
     val multiplier = 10.0.pow(decimals)
-    val numberAsString = (this * multiplier).roundToLong().toString().padStart(decimals + 1, '0')
+    val rounded = (this * multiplier).roundToLong()
+
+    // Keep the minus sign out of the padding, so -0.05 becomes "-0.05" and not "0.-5"
+    val sign = if (rounded < 0) "-" else ""
+    val numberAsString = rounded.toString().removePrefix("-").padStart(decimals + 1, '0')
     val decimalIndex = numberAsString.length - decimals - 1
-    val mainRes = numberAsString.substring(0..decimalIndex)
+    val mainRes = sign + numberAsString.substring(0..decimalIndex)
     val fractionRes = numberAsString.substring(decimalIndex + 1)
     return if (fractionRes.isEmpty()) {
         mainRes
