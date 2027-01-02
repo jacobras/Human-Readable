@@ -19,7 +19,7 @@ The library is published to Maven Central.
 
 ```kotlin
 dependencies {
-    implementation("nl.jacobras:Human-Readable:2.0.0")
+    implementation("nl.jacobras:Human-Readable:2.0.1")
 }
 ```
 
